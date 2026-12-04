@@ -106,6 +106,14 @@ The relay keeps only these fields (unknown ones are dropped, wrong types are a `
     "scenarios": { "<scenario id>": { "meanPct": <int>, "p99Pct": <int>, "worstPct": <int>, "dropouts": <int> } },
     "topCosts": [ { "component": "<built-in id>", "pct": <int> } ]   // up to 10
   },
+  "collab": null | {   // optional (owner, 2026-12-03): live collaboration; null or left out when none happened that day
+    "sessions": { "hosted": <int 0..1000>, "joined": <int 0..1000> },     // sessions this device started hosting or joined
+    "reconnects": <int>,                                                 // a dropped connection that came back
+    "latencyMs": [<5 counts of ping round trips: <50, 50-149, 150-399, 400-999, 1000+ ms>],
+    "joinFailures": { "<code>": <count> },   // pin_mismatch, unreachable, timeout, protocol, wrong_session, refused, other
+    "drops": { "<code>": <count> },          // idle (host or peer went quiet), lost (connection ended unexpectedly), other
+    "syncFailures": { "<code>": <count> }    // malformed (a message dropped), diverged (full resync), join_timeout, other
+  },
   "errors": [ { "type": "<exception type>", "where": "<C.A.W source location>", "count": <int> } ]  // up to 20
 }
 ```
@@ -117,6 +125,7 @@ The relay keeps only these fields (unknown ones are dropped, wrong types are a `
 - **Field meanings for now** (C.A.W session, 2026-11-12): `perf.dropouts` is the engine's overrun counter (tracks muted for lack of time) until real device dropout counting lands with the Benchmark; `app.engineVersion` currently equals the app version.
 - **Report kinds** (owner, 2026-11-12): one `daily` report a day, plus one `stress` report per Benchmark run (carrying `stress`). Device, platform and performance figures count daily reports only, so a tester who runs the Benchmark often isn't counted many times. Benchmark results come from every report that carries a `stress` block: `stress` reports, and a `daily` report that carries the newest result when the day's 10-report limit left no room for a `stress` one.
 - **Versions are always recorded** (owner, 2026-11-12): `app.version`, `engineVersion` and `capiVersion` are required, `schema` says which report format it is, and the optional `app.build` tells CI builds that share a version number apart. The weekly summary keeps versions apart: one row per version (and build), and the full breakdown for the newest only, so old builds' numbers never blur the current one. Anyone reading `data/` should filter by version the same way.
+- **Collaboration** (owner, 2026-12-03: "nothing about the song; session counts, the device types used, and collaboration diagnostics"). `collab` is only counts, latency bucket counts and codes from the fixed lists above; a code outside its list is counted as `"other"`, unknown fields are dropped, and the numbers are bounded. **Never** a session id, member id, invite, address, port, host or session name, message or song content, or a time that could link reports. The "device types used" are the reporting device's own (`device.platform`, `formFactor`) read together with `collab.sessions`; the protocol carries no peer device types, so peers' are not reported (open question for the owner). Host-side diagnostics from the hosting isolate are not collected yet. The app sends `collab` only inside the daily report, only while telemetry is on.
 - `errors[].where` must be C.A.W's own source, relative: `lib/…`, `src/…`, `engine/…`, `app/…`, `platform/…`, `include/…` or `package:caw/…`, then `:<line>`. Absolute paths (which could hold a username) are rejected.
 
 ### Feedback

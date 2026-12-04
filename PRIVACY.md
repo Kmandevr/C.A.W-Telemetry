@@ -22,6 +22,7 @@ While telemetry is on, at most one report a day, plus one report each time you r
 - **Performance:** CPU-load spread, audio dropouts, the slowest audio callback, frame times, startup time, thermal and battery-saver events, and whether the system's audio scheduling help was on.
 - **Use of the app:** minutes open and playing (rounded to 5), minutes on each screen, how often each **built-in** instrument and effect is used, and a size range for your project (for example "5–8 tracks").
 - **Benchmark results,** if you ran the Benchmark: how each test went (comfortable, tight or over budget), how many tracks, voices and effects your device held, and what took the most time.
+- **Live collaboration,** if you used it: how many sessions you hosted or joined that day, how often a connection dropped and came back, how many connection and sync problems happened (each as one of a fixed list of problem kinds) and how fast the connection was (counted in five speed bands, never single measurements). Nothing about the song or the session: no names, ids, addresses or content, and nobody else's details. Your device type is the one already listed above.
 - **Errors:** the type of error and where in C.A.W's own code it happened, with a count.
 
 The exact format is published in [PLAN.md](PLAN.md#report-schema-v1). The relay drops anything not on that list, and rounds numbers itself so nothing more exact can be published.

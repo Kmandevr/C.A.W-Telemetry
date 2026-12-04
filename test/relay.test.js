@@ -121,6 +121,27 @@ test('schema: platform, architecture, device, screen and peripherals', () => {
   assert.equal(cleanReport(report()).device.arch, undefined);
 });
 
+test('schema: collab is optional, bounded and holds only counts and codes from fixed lists', () => {
+  assert.equal(cleanReport(report()).collab, null);
+  const c = cleanReport(report({
+    collab: {
+      sessions: { hosted: 1, joined: 2, sessionId: 'abc' }, reconnects: 3, latencyMs: [10, 5, 1, 0, 0],
+      joinFailures: { unreachable: 2, '192.168.1.5': 1, 'Alice laptop': 1 }, drops: { idle: 1 }, syncFailures: { malformed: 4 },
+      members: ['m1'], host: '10.0.0.2',
+    },
+  })).collab;
+  assert.deepEqual(c, {
+    sessions: { hosted: 1, joined: 2 }, reconnects: 3, latencyMs: [10, 5, 1, 0, 0],
+    joinFailures: { unreachable: 2, other: 2 }, drops: { idle: 1 }, syncFailures: { malformed: 4 },
+  });
+  const text = JSON.stringify(c);
+  for (const leak of ['abc', '192.168', 'Alice', 'm1', '10.0.0.2']) assert.ok(!text.includes(leak), leak);
+  assert.throws(() => cleanReport(report({ collab: { sessions: { hosted: 5000 } } })));
+  assert.throws(() => cleanReport(report({ collab: { latencyMs: [1, 2, 3] } })));
+  assert.throws(() => cleanReport(report({ collab: { drops: { idle: -1 } } })));
+  assert.throws(() => cleanReport(report({ collab: { reconnects: '3' } })));
+});
+
 test('schema: rejects wrong types and bad formats', () => {
   assert.throws(() => cleanReport(report({ receipt: 'nothex' })));
   assert.throws(() => cleanReport(report({ channel: 'nightly' })));

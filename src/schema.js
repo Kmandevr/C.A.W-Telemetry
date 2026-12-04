@@ -169,6 +169,47 @@ function stress(v, path) {
   };
 }
 
+// Live collaboration (owner, 2026-12-03): "nothing about the song; session counts, the device types used, and
+// collaboration diagnostics". Only counts, bucketed latencies and codes from fixed lists: no session, member or
+// device ids, addresses, names, song data or times. Codes outside a list fold into "other".
+export const COLLAB_LATENCY_BUCKETS = ['<50', '50-149', '150-399', '400-999', '1000+'];
+const COLLAB_CODES = {
+  joinFailures: ['pin_mismatch', 'unreachable', 'timeout', 'protocol', 'wrong_session', 'refused', 'other'],
+  drops: ['idle', 'lost', 'other'],
+  syncFailures: ['malformed', 'diverged', 'join_timeout', 'other'],
+};
+
+function codeCounts(v, path, allowed) {
+  const out = {};
+  if (v === undefined || v === null) return out;
+  for (const [k, n] of Object.entries(obj(v, path)).slice(0, 50)) {
+    const key = allowed.includes(k) ? k : 'other';
+    out[key] = Math.min(1e6, (out[key] || 0) + num(n, `${path}.${key}`, 0, 1e6));
+  }
+  return out;
+}
+
+function collab(v, path) {
+  if (v === null || v === undefined) return null;
+  v = obj(v, path);
+  const s = v.sessions === undefined ? {} : obj(v.sessions, `${path}.sessions`);
+  const lat = v.latencyMs === undefined || v.latencyMs === null ? null
+    : Array.isArray(v.latencyMs) && v.latencyMs.length === COLLAB_LATENCY_BUCKETS.length
+      ? v.latencyMs : fail(`${path}.latencyMs`, `expected ${COLLAB_LATENCY_BUCKETS.length} numbers`);
+  return {
+    sessions: {
+      hosted: opt(s.hosted, (x) => num(x, `${path}.sessions.hosted`, 0, 1000)) ?? 0,
+      joined: opt(s.joined, (x) => num(x, `${path}.sessions.joined`, 0, 1000)) ?? 0,
+    },
+    reconnects: opt(v.reconnects, (x) => num(x, `${path}.reconnects`, 0, 1e6)) ?? 0,
+    // Counts of ping round trips per bucket ([COLLAB_LATENCY_BUCKETS]); never single measurements.
+    latencyMs: lat && lat.map((x, i) => num(x, `${path}.latencyMs[${i}]`, 0, 1e6)),
+    joinFailures: codeCounts(v.joinFailures, `${path}.joinFailures`, COLLAB_CODES.joinFailures),
+    drops: codeCounts(v.drops, `${path}.drops`, COLLAB_CODES.drops),
+    syncFailures: codeCounts(v.syncFailures, `${path}.syncFailures`, COLLAB_CODES.syncFailures),
+  };
+}
+
 function errors(v, path) {
   if (v === undefined) return [];
   if (!Array.isArray(v)) fail(path, 'expected a list');
@@ -240,6 +281,7 @@ export function cleanReport(v) {
       },
     },
     stress: stress(v.stress, 'stress'),
+    collab: collab(v.collab, 'collab'),
     errors: errors(v.errors, 'errors'),
   };
 }
