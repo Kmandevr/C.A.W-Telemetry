@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "receipt": "a680caabd8b4e7544c4318a2d0810fb9",
+  "channel": "beta",
+  "kind": "daily",
+  "day": "2026-12-06",
+  "app": {
+    "version": "1.1.4-alpha.2",
+    "build": "63b2730c3b97",
+    "engineVersion": "1.1.4-alpha.2",
+    "capiVersion": 55
+  },
+  "device": {
+    "platform": "android",
+    "arch": "arm64",
+    "osName": "Android",
+    "osVersion": "16",
+    "manufacturer": "samsung",
+    "model": "SM-S906U",
+    "formFactor": "phone",
+    "cpu": "SM8450",
+    "cores": {
+      "big": 4,
+      "little": 4,
+      "other": 0
+    },
+    "maxClockMHz": [
+      3000,
+      2500,
+      1800
+    ],
+    "ramGB": 7,
+    "gpu": null,
+    "refreshHz": 120,
+    "screen": {
+      "widthPx": 2340,
+      "heightPx": 1080,
+      "displays": 1
+    },
+    "audio": {
+      "backend": "aaudio",
+      "exclusive": false,
+      "lowLatency": true,
+      "bufferFrames": 256,
+      "sampleRate": 48000,
+      "output": "bluetooth"
+    },
+    "peripherals": [
+      {
+        "kind": "audio-output",
+        "connection": "bluetooth"
+      }
+    ],
+    "profile": "full",
+    "eco": false
+  },
+  "perf": {
+    "cpuLoadHistogram": [
+      0.96,
+      0.04,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dropouts": 0,
+    "worstCallbackPct": 45,
+    "frames": {
+      "p50ms": 9,
+      "p99ms": 28,
+      "slowPct": 48
+    },
+    "startupMs": 1300,
+    "thermalEvents": 0,
+    "batterySaverMinutes": 0,
+    "schedHint": "off",
+    "callbackCoreType": "big"
+  },
+  "usage": {
+    "minutesOpen": 40,
+    "minutesPlaying": 35,
+    "screens": {
+      "arrange": 40
+    },
+    "builtins": {
+      "org.caw.reverb": 40,
+      "org.caw.bittern": 40,
+      "org.caw.eq": 43,
+      "org.caw.utility": 39,
+      "org.caw.synth.flagship": 44,
+      "org.caw.drive": 43,
+      "org.caw.duck": 39,
+      "org.caw.starling": 39,
+      "org.caw.compressor": 39,
+      "org.caw.nightingale": 39,
+      "org.caw.tremolo": 4,
+      "org.caw.drums": 4,
+      "org.caw.filter": 1
+    },
+    "projectSize": {
+      "tracks": "9-16",
+      "clips": "11-50"
+    }
+  },
+  "stress": null,
+  "errors": []
+}
