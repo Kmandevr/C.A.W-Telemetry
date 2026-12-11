@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "receipt": "1394723b2a806045e8e4da5236bcfefd",
+  "channel": "beta",
+  "kind": "daily",
+  "day": "2026-12-10",
+  "app": {
+    "version": "1.1.4-alpha.7",
+    "build": "0c346b57e80a",
+    "engineVersion": "1.1.4-alpha.7",
+    "capiVersion": 61
+  },
+  "device": {
+    "platform": "android",
+    "arch": "arm64",
+    "osName": "Android",
+    "osVersion": "16",
+    "manufacturer": "samsung",
+    "model": "SM-S906U",
+    "formFactor": "phone",
+    "cpu": "SM8450",
+    "cores": {
+      "big": 4,
+      "little": 4,
+      "other": 0
+    },
+    "maxClockMHz": [
+      3000,
+      2500,
+      1800
+    ],
+    "ramGB": 7,
+    "gpu": null,
+    "refreshHz": 120,
+    "screen": {
+      "widthPx": 2340,
+      "heightPx": 1080,
+      "displays": 1
+    },
+    "audio": {
+      "backend": "aaudio",
+      "exclusive": false,
+      "lowLatency": true,
+      "bufferFrames": 256,
+      "sampleRate": 48000,
+      "output": "bluetooth"
+    },
+    "peripherals": [
+      {
+        "kind": "audio-output",
+        "connection": "bluetooth"
+      }
+    ],
+    "profile": "full",
+    "eco": false
+  },
+  "perf": {
+    "cpuLoadHistogram": [
+      0.78,
+      0.07,
+      0.11,
+      0.04,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dropouts": 0,
+    "worstCallbackPct": 130,
+    "frames": {
+      "p50ms": 11,
+      "p99ms": 33,
+      "slowPct": 77
+    },
+    "startupMs": 5700,
+    "thermalEvents": 6,
+    "batterySaverMinutes": 15,
+    "schedHint": "off",
+    "callbackCoreType": "little"
+  },
+  "usage": {
+    "minutesOpen": 70,
+    "minutesPlaying": 60,
+    "screens": {
+      "arrange": 70
+    },
+    "builtins": {
+      "org.caw.drums": 25,
+      "org.caw.drive": 28,
+      "org.caw.eq": 25,
+      "org.caw.synth.flagship": 29,
+      "org.caw.duck": 14,
+      "org.caw.bits": 14,
+      "org.caw.filter": 14,
+      "org.caw.chorus": 26,
+      "org.caw.multiband": 14,
+      "org.caw.pack.glitch": 28,
+      "org.caw.delay": 15,
+      "org.caw.utility": 14,
+      "org.caw.reverb": 14,
+      "org.caw.tremolo": 14,
+      "org.caw.disperser": 12,
+      "org.caw.limiter": 7
+    },
+    "projectSize": {
+      "tracks": "9-16",
+      "clips": "11-50"
+    }
+  },
+  "stress": null,
+  "errors": []
+}
