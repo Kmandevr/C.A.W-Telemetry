@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "receipt": "0b70b462ee44debee58136868aeaa9ff",
+  "channel": "beta",
+  "kind": "daily",
+  "day": "2026-12-19",
+  "app": {
+    "version": "1.1.4-alpha.8",
+    "build": "947034bdcf2b",
+    "engineVersion": "1.1.4-alpha.8",
+    "capiVersion": 61
+  },
+  "device": {
+    "platform": "android",
+    "arch": "arm64",
+    "osName": "Android",
+    "osVersion": "16",
+    "manufacturer": "samsung",
+    "model": "SM-S906U",
+    "formFactor": "phone",
+    "cpu": "SM8450",
+    "cores": {
+      "big": 4,
+      "little": 4,
+      "other": 0
+    },
+    "maxClockMHz": [
+      3000,
+      2500,
+      1800
+    ],
+    "ramGB": 7,
+    "gpu": null,
+    "refreshHz": 120,
+    "screen": {
+      "widthPx": 2340,
+      "heightPx": 1080,
+      "displays": 1
+    },
+    "audio": {
+      "backend": "aaudio",
+      "exclusive": false,
+      "lowLatency": true,
+      "bufferFrames": 128,
+      "sampleRate": 48000,
+      "output": "bluetooth"
+    },
+    "peripherals": [
+      {
+        "kind": "audio-output",
+        "connection": "bluetooth"
+      }
+    ],
+    "profile": "full",
+    "eco": false
+  },
+  "perf": {
+    "cpuLoadHistogram": [
+      0.81,
+      0.18,
+      0.01,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dropouts": 0,
+    "worstCallbackPct": 155,
+    "frames": {
+      "p50ms": 11,
+      "p99ms": 36,
+      "slowPct": 75
+    },
+    "startupMs": 1150,
+    "thermalEvents": 1,
+    "batterySaverMinutes": 0,
+    "schedHint": "off",
+    "callbackCoreType": "little"
+  },
+  "usage": {
+    "minutesOpen": 65,
+    "minutesPlaying": 65,
+    "screens": {
+      "arrange": 65
+    },
+    "builtins": {
+      "org.caw.synth.flagship": 17,
+      "org.caw.delay": 16,
+      "org.caw.pack.glitch": 12,
+      "org.caw.drive": 12,
+      "org.caw.disperser": 2,
+      "org.caw.chorus": 2,
+      "org.caw.compressor": 4,
+      "org.caw.eq": 13,
+      "org.caw.tremolo": 16,
+      "org.caw.drums": 13,
+      "org.caw.limiter": 4,
+      "org.caw.reverb": 13,
+      "org.caw.duck": 10,
+      "org.caw.phasealign": 2,
+      "org.caw.exciter": 2,
+      "org.caw.multiband": 11,
+      "org.caw.pack.spectral": 2,
+      "org.caw.bits": 2,
+      "org.caw.filter": 9
+    },
+    "projectSize": {
+      "tracks": "5-8",
+      "clips": "11-50"
+    }
+  },
+  "stress": null,
+  "errors": []
+}
